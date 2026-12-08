@@ -28,7 +28,7 @@ The person sees their book on the library page (http://localhost:4754, or the ne
 | `guide/illustration.md` | One consistent set of chapter pictures from any image tool |
 | `guide/publishing.md` | PDF, Netlify Drop and the command line |
 | `rules/anti-ai-writing.md` | Habits that mark writing as machine-made. Always banned |
-| `demo/the-first-twenty-bowls/` | A finished sample book. Read it before writing your first one |
+| `demo/the-first-ten-breaths/` | A finished sample book. Read it before writing your first one |
 
 ## Set up from the link
 
@@ -105,7 +105,7 @@ When they ask for a change, make it in `index.html`, save, run the check, and sa
 | `template/book.html` | The book's design and component styles |
 | `guide/` | How to theme, write, illustrate and publish a book |
 | `rules/` | The anti-AI writing rules, as prose and (for what a string match can find) as data. Keep them in step with the same files in AI Copy Trainer and Carousel Maker |
-| `demo/the-first-twenty-bowls/` | The sample book. The check must report nothing to fix on it |
+| `demo/the-first-ten-breaths/` | The sample book. The check must report nothing to fix on it |
 | `test/book.test.mjs` | The store, the check, the server and the command line |
 
 Rules for changes:

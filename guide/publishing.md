@@ -16,7 +16,7 @@ This prints the book with the Chrome, Edge, Brave or Chromium already on the com
 
 1. Open https://app.netlify.com/drop in a browser.
 2. Drag the book's folder (the one holding `index.html`) onto the page.
-3. Netlify gives the book a link in a few seconds. Sign in or create a free account to keep it, then rename the site under **Site configuration** to something readable, such as `first-twenty-bowls`.
+3. Netlify gives the book a link in a few seconds. Sign in or create a free account to keep it, then rename the site under **Site configuration** to something readable, such as `first-ten-breaths`.
 
 ## 3. The Netlify command line (for an agent)
 

@@ -18,7 +18,7 @@ const HELP = `Digital Book Maker
   node bin/book.mjs pdf <book>                     print the book to <book>/<name>.pdf
   node bin/book.mjs shot <book>                    a picture of the book's first screen (saved outside the book)
 
-<book> is a folder name in books/ (or the sample, the-first-twenty-bowls), or a path to a book's folder.
+<book> is a folder name in books/ (or the sample, the-first-ten-breaths), or a path to a book's folder.
 Your books live in books/, which git ignores. Set BOOK_HOME to keep them somewhere else.`;
 
 function flags(args) {

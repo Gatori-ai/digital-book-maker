@@ -9,7 +9,7 @@ Digital Book Maker turns your notes, a transcript or an idea into an illustrated
 
 Use it for a free gift on your email list, a guide for new clients, a story about your work, or a course companion.
 
-<p align="center"><img src="assets/demo.png" alt="Two screens of the sample book, The First Twenty Bowls: the cover with its title in large serif type, and the first chapter with a painting of a pottery studio and a shelf of collapsed bowls." width="100%"></p>
+<p align="center"><img src="assets/demo.png" alt="Two screens of the sample book, The First Ten Breaths: the cover with its title in large serif type, and the first chapter with a painting of a woman at her kitchen table late at night, unable to switch off." width="100%"></p>
 
 | If you are | Start with |
 |---|---|
@@ -34,10 +34,10 @@ Your assistant puts the folder on your computer, checks what it needs, and opens
 Each book is one folder in `books/`:
 
 ```
-books/the-first-twenty-bowls/
+books/the-first-ten-breaths/
   index.html                    the whole book, one file
   assets/ch01.webp ... ch07.webp  one picture per chapter
-  the-first-twenty-bowls.pdf    after "Make PDF"
+  the-first-ten-breaths.pdf    after "Make PDF"
 ```
 
 The book has a cover, a contents list, an opening, chapters that pair prose with a picture and a figure, a call to action and a footer. It works on a phone, prints cleanly with each chapter on a new page, and needs no server or account to open.
@@ -46,7 +46,7 @@ The figures that come with it: before-and-after comparisons, itemized lists, ste
 
 ## The sample
 
-`demo/the-first-twenty-bowls/` is a finished book for Maya Okafor, a made-up pottery teacher: seven chapters on why beginner bowls collapse, in a clay palette, with a painting per chapter. Open it from the library page, or read its source before you make your own.
+`demo/the-first-ten-breaths/` is a finished book for Maya Okafor, a made-up breathwork coach: seven chapters on why "just relax" fails and the few breath moves that work, in a sand and teal palette, with a painting per chapter. Open it from the library page, or read its source before you make your own.
 
 ## Share it
 

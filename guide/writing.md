@@ -38,7 +38,7 @@ A string match cannot find these. Read each chapter against them:
 
 ## Narrative craft
 
-- **Through-line.** Pick one recurring image or phrase and carry it from the cover to the call to action. It turns a set of chapters into a book. In the sample book (`demo/the-first-twenty-bowls/`) it is the stack of collapsed bowls on the shelf, which shrinks as the reader learns.
+- **Through-line.** Pick one recurring image or phrase and carry it from the cover to the call to action. It turns a set of chapters into a book. In the sample book (`demo/the-first-ten-breaths/`) it is the kitchen table, where the reader sits wired at night in the first chapter and rested in the morning in the last.
 - **Arc.** Fiction: a person, a problem, a turn, a resolution. Non-fiction: a problem, the understanding, the payoff. Either way the reader should feel movement.
 - **Chapter shape.** An opening paragraph with the drop cap (`lead-cap`), two or three paragraphs that earn the figure, the figure, then a short close or a pull quote. About 150 to 300 words of prose per chapter. The figure is the proof.
 - **Open and close on the reader.** A short opening speaks to them before the first chapter. The close hands them to the call to action as the next step.

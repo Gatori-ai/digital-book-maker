@@ -18,17 +18,17 @@ ${figure ? `<div class="${figure}">figure</div>` : ''}</section>`;
 const page = (...chapters) => `<!DOCTYPE html><html><head><title>T</title></head><body>${chapters.join('\n')}</body></html>`;
 
 test('slugify makes a folder name', () => {
-  assert.equal(slugify('The First Twenty Bowls!'), 'the-first-twenty-bowls');
-  assert.equal(slugify('Café & Kiln'), 'cafe-and-kiln');
+  assert.equal(slugify('The First Ten Breaths!'), 'the-first-ten-breaths');
+  assert.equal(slugify('Café & Calm'), 'cafe-and-calm');
 });
 
 test('new copies the template and fills what it knows', () => {
-  const dir = createBook({ title: 'A Book About Kilns', author: 'Sam Rivera' });
-  assert.equal(path.basename(dir), 'a-book-about-kilns');
+  const dir = createBook({ title: 'A Podcast Launch Guide', author: 'Sam Rivera' });
+  assert.equal(path.basename(dir), 'a-podcast-launch-guide');
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  assert.match(html, /<title>A Book About Kilns &middot; Sam Rivera<\/title>/);
+  assert.match(html, /<title>A Podcast Launch Guide &middot; Sam Rivera<\/title>/);
   assert.ok(fs.existsSync(path.join(dir, 'assets')));
-  assert.throws(() => createBook({ title: 'A Book About Kilns' }), /already exists/);
+  assert.throws(() => createBook({ title: 'A Podcast Launch Guide' }), /already exists/);
   assert.throws(() => createBook({ slug: 'Bad Name' }), /folder name/);
 });
 
@@ -41,7 +41,7 @@ test('a fresh template is not finished: placeholders and missing pictures', () =
 });
 
 test('the sample book passes the check with nothing to fix', () => {
-  const r = checkBook(path.join(DEMO, 'the-first-twenty-bowls'));
+  const r = checkBook(path.join(DEMO, 'the-first-ten-breaths'));
   assert.deepEqual(r.errors, []);
   assert.equal(r.chapters, 7);
 });
@@ -86,9 +86,9 @@ test('wording from rules/anti-ai-writing.json is flagged, markup is ignored', ()
 });
 
 test('books and the sample are listed and found by name', () => {
-  assert.ok(listBooks().some((b) => b.slug === 'a-book-about-kilns'));
-  assert.ok(listDemos().some((b) => b.slug === 'the-first-twenty-bowls' && b.cover === 'assets/ch01.webp'));
-  assert.equal(resolveBook('the-first-twenty-bowls'), path.join(DEMO, 'the-first-twenty-bowls'));
+  assert.ok(listBooks().some((b) => b.slug === 'a-podcast-launch-guide'));
+  assert.ok(listDemos().some((b) => b.slug === 'the-first-ten-breaths' && b.cover === 'assets/ch01.webp'));
+  assert.equal(resolveBook('the-first-ten-breaths'), path.join(DEMO, 'the-first-ten-breaths'));
   assert.throws(() => resolveBook('nope-not-here'), /No book called/);
 });
 
@@ -97,12 +97,12 @@ test('the server lists books, serves them with reload, and stays inside its fold
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
     const list = await (await fetch(`${base}/api/books`)).json();
-    assert.ok(list.demos.some((d) => d.slug === 'the-first-twenty-bowls' && d.check.ok));
+    assert.ok(list.demos.some((d) => d.slug === 'the-first-ten-breaths' && d.check.ok));
     assert.ok(list.books.some((b) => b.slug === 'fresh' && !b.check.ok));
-    const book = await fetch(`${base}/demo/the-first-twenty-bowls/`);
+    const book = await fetch(`${base}/demo/the-first-ten-breaths/`);
     assert.equal(book.status, 200);
-    assert.match(await book.text(), /api\/stamp\?kind=demo&book=the-first-twenty-bowls/);
-    const img = await fetch(`${base}/demo/the-first-twenty-bowls/assets/ch01.webp`);
+    assert.match(await book.text(), /api\/stamp\?kind=demo&book=the-first-ten-breaths/);
+    const img = await fetch(`${base}/demo/the-first-ten-breaths/assets/ch01.webp`);
     assert.equal(img.headers.get('content-type'), 'image/webp');
     const stamp = await (await fetch(`${base}/api/stamp?kind=book&book=fresh`)).json();
     assert.ok(stamp.stamp > 0);
@@ -118,17 +118,17 @@ test('the server lists books, serves them with reload, and stays inside its fold
 test('the command line runs', () => {
   const run = (...a) => spawnSync(process.execPath, [path.join(REPO, 'bin', 'book.mjs'), ...a], { encoding: 'utf8', env: { ...process.env, BOOK_HOME: scratch } });
   assert.match(run('help').stdout, /Digital Book Maker/);
-  const ok = run('check', 'the-first-twenty-bowls');
+  const ok = run('check', 'the-first-ten-breaths');
   assert.equal(ok.status, 0);
   assert.match(ok.stdout, /Clean|Nothing to fix/);
   assert.equal(run('check', 'fresh').status, 1);
   const status = JSON.parse(run('status').stdout);
-  assert.ok(status.books.some((b) => b.slug === 'the-first-twenty-bowls' && b.kind === 'demo'));
+  assert.ok(status.books.some((b) => b.slug === 'the-first-ten-breaths' && b.kind === 'demo'));
   assert.equal(run('nonsense').status, 1);
 });
 
 test('shipped files are ASCII', () => {
-  for (const f of ['template/book.html', 'web/index.html', 'demo/the-first-twenty-bowls/index.html']) {
+  for (const f of ['template/book.html', 'web/index.html', 'demo/the-first-ten-breaths/index.html']) {
     assert.ok(!/[^\x00-\x7f]/.test(fs.readFileSync(path.join(REPO, f), 'utf8')), `${f} has a non-ASCII character`);
   }
 });
