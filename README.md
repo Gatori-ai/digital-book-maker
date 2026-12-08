@@ -19,17 +19,13 @@ Use it for a free gift on your email list, a guide for new clients, a story abou
 
 ## Quick start
 
-You need Node 20 or later (free at [nodejs.org](https://nodejs.org)) and an AI assistant that can work with files on your computer: Claude Code, Codex, Cursor or similar. Chrome, Edge, Brave or Chromium makes the PDF. Nothing else gets installed.
+You need an AI assistant that can run commands on your computer: Claude Code, Codex, Cursor or similar. It checks for Node 20 or later (free at [nodejs.org](https://nodejs.org)) and offers to install it if it is missing. Chrome, Edge, Brave or Chromium makes the PDF. Nothing else gets installed.
 
-**Download it.** Press the green **Code** button on this page, then **Download ZIP**, and unzip it. Or clone it with git.
+**Give your assistant the link.** Open Claude Code, Codex, Cursor or any AI assistant that can run commands, and say:
 
-**Start it with a double-click.** In the folder, double-click `Start Digital Book Maker.command` on a Mac or `Start Digital Book Maker.cmd` on Windows. Your browser opens the library page at http://localhost:4754 with the sample book on it. Keep the small window open while you work. The first time, a Mac may say it cannot check the file: open System Settings, then Privacy & Security, and press **Open Anyway**.
+> Set up github.com/Gatori-ai/digital-book-maker for me and make my book.
 
-**Make your book.** Open this folder in your AI assistant and say:
-
-> Read AGENTS.md and make my book.
-
-It asks what the book is about, who it is for and where readers go at the end, then shows you the chapter plan before it writes. Point it at your material: a folder of notes, a transcript, a document, or just talk the idea through with it. Your book appears on the library page, and an open book refreshes each time the assistant saves a change.
+Your assistant puts the folder on your computer, checks what it needs, and opens the library page at http://localhost:4754 with the sample book on it. Then it asks what the book is about, who it is for and where readers go at the end, and shows you the chapter plan before it writes. Point it at your material: a folder of notes, a transcript, a document, or just talk the idea through with it. Your book appears on the library page, and an open book refreshes each time the assistant saves a change.
 
 **Pictures.** If your assistant can make images (an image tool, the OpenAI or Gemini image API, or any app you use), each chapter gets one wide painting, all in one style. Without one, the book leans on its diagrams, comparisons and lists and still looks finished.
 

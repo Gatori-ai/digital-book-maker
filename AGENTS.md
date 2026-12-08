@@ -9,7 +9,7 @@ Brought to you by [Gatori.ai](https://gatori.ai).
 | Make a book for someone: plan it, write it, illustrate it, check it, share it | Everything from "The files" down to "Boundaries" |
 | Change this project's code, page or docs | "Working on the code" at the end |
 
-If the person says only "start", "read AGENTS.md and start" or "make my book", they want the first one.
+If the person says only "start", "set it up", "read AGENTS.md and start" or "make my book", they want the first one. If they gave you the link and you are not inside this folder yet, start with "Set up from the link".
 
 You turn someone's material (notes, a transcript, a document, or an idea they talk through with you) into a book: one HTML file that reads like an illustrated magazine piece, with a cover, a contents list, chapters that pair prose with a picture and a figure, and a call to action at the end. It works in any browser, prints to a PDF and goes online as a link.
 
@@ -29,6 +29,15 @@ The person sees their book at http://localhost:4754 while you work. Every time y
 | `guide/publishing.md` | PDF, Netlify Drop and the command line |
 | `rules/anti-ai-writing.md` | Habits that mark writing as machine-made. Always banned |
 | `demo/the-first-twenty-bowls/` | A finished sample book. Read it before writing your first one |
+
+## Set up from the link
+
+The person may give you only the address, github.com/Gatori-ai/digital-book-maker, and ask you to set it up. Do the setup yourself; they should never need to download or unzip anything.
+
+1. Check for Node 20 or later (`node --version`) and git (`git --version`). If Node is missing, say so in one line and offer to install it (from nodejs.org, or with their package manager). Go on after their yes.
+2. Ask where they keep their projects, or use a folder named `Digital Book Maker` in their home folder. Clone into it: `git clone https://github.com/Gatori-ai/digital-book-maker.git "<folder>"`. Without git, download https://github.com/Gatori-ai/digital-book-maker/archive/refs/heads/main.zip and unpack it there yourself.
+3. Work from inside that folder from now on. Start the library page in the background so it keeps running: `node bin/book.mjs serve --open`. Tell them the page is open and that their books will show up on it.
+4. Go on with "When the person starts a session".
 
 ## When the person starts a session
 
