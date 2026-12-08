@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Book Maker</title>
+<link rel="stylesheet" href="/ink.css">
+<style>
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin: 0 0 30px; }
+  .book { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .book .art { aspect-ratio: 16 / 9; background: var(--pearl); display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .book .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .book .art span { font-size: 15px; color: var(--muted); font-style: italic; }
+  .book .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .book h3 { margin: 0; font-size: 21px; }
+  .book .where { font: 13px/1.4 var(--mono); color: var(--muted); word-break: break-all; }
+  .book .state { font-size: 15px; color: var(--muted); }
+  .book .state.bad { color: var(--red); }
+  .book .row { margin-top: auto; padding-top: 8px; }
+  .book .row a, .book .row button { font-size: 16px; padding: 6px 12px; }
+  .book .row a { border: 1px solid var(--line-strong); border-radius: 3px; text-decoration: none; }
+  .book .row a.primary { background: var(--red); color: var(--on-red); border-color: var(--red); }
+  .say { font-size: 21px; color: var(--ink); border-left: 2px solid var(--red); padding: 2px 0 2px 16px; margin: 14px 0; }
+  ol.steps { padding-left: 22px; margin: 8px 0 0; }
+  ol.steps li { margin-bottom: 6px; }
+  ol.steps li::marker { color: var(--red); }
+  code { font: 15px var(--mono); background: var(--pearl); padding: 1px 5px; border-radius: 3px; }
+  h2.shelf-title { margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img class="mark" src="/assets/gatori-enso.png" alt="">
+    <a class="name" href="/">Digital Book Maker<i>.</i></a>
+  </div>
+
+  <div class="status" id="status" hidden></div>
+
+  <section class="card" id="start">
+    <h2>Make a book</h2>
+    <p class="hint">Your notes, a transcript or an idea become an illustrated online book with chapters, ready to share as a link or a PDF.</p>
+    <p>Open this folder in Claude Code, Codex, Cursor or any AI assistant that can work with files, and say:</p>
+    <p class="say">Read AGENTS.md and make my book.</p>
+    <ol class="steps">
+      <li>It asks what the book is about, who it is for and where readers go at the end.</li>
+      <li>It shows you the chapter plan before writing a word.</li>
+      <li>It writes the book in your look and your voice, and it appears below. Keep the book open: it refreshes as the assistant works.</li>
+    </ol>
+  </section>
+
+  <h2 class="shelf-title" id="mine-title" hidden>Your books</h2>
+  <div class="shelf" id="mine"></div>
+
+  <h2 class="shelf-title">The sample</h2>
+  <p class="hint" style="margin-bottom:14px">A finished book for a made-up pottery teacher, so you can see what you will get.</p>
+  <div class="shelf" id="demos"></div>
+</main>
+<footer>
+  <img class="mark" src="/assets/gatori-enso.png" alt="">
+  <span>Brought to you by <a href="https://gatori.ai">Gatori.ai</a></span>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var chrome = false, last = '';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function status(msg, bad) { var s = $('status'); s.textContent = msg; s.className = 'status' + (bad ? ' error' : ''); s.hidden = !msg; }
+
+  function card(b) {
+    var c = b.check || {};
+    var state = c.ok
+      ? (c.chapters + ' chapters' + (c.warnings ? ', ' + c.warnings + ' notes to read' : ', check clean'))
+      : (c.errors + ' to fix before it is finished');
+    var art = b.cover ? '<img src="' + esc(b.cover) + '" alt="">' : '<span>No pictures yet</span>';
+    return '<article class="book">' +
+      '<div class="art">' + art + '</div>' +
+      '<div class="body"><h3>' + esc(b.title) + '</h3>' +
+      '<div class="where">' + esc(b.folder) + '</div>' +
+      '<div class="state' + (c.ok ? '' : ' bad') + '">' + esc(state) + '</div>' +
+      '<div class="row"><a class="primary" href="' + esc(b.url) + '" target="_blank" rel="noopener">Read</a>' +
+      (b.pdf ? '<a href="' + esc(b.pdf) + '" target="_blank" rel="noopener">PDF</a>' : '') +
+      (chrome ? '<button data-pdf="' + esc(b.slug) + '" data-kind="' + esc(b.kind) + '">' + (b.pdf ? 'Remake PDF' : 'Make PDF') + '</button>' : '') +
+      '</div></div></article>';
+  }
+
+  function load() {
+    return fetch('/api/books', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var key = JSON.stringify(j);
+      if (key === last) return;
+      last = key;
+      chrome = j.chrome;
+      $('mine').innerHTML = j.books.map(card).join('');
+      $('mine-title').hidden = !j.books.length;
+      $('demos').innerHTML = j.demos.map(card).join('');
+    }).catch(function () { status('The page lost the Digital Book Maker window. Start it again.', true); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-pdf]');
+    if (!b) return;
+    b.disabled = true;
+    status('Making the PDF. This takes a few seconds.');
+    fetch('/api/pdf?kind=' + encodeURIComponent(b.dataset.kind) + '&book=' + encodeURIComponent(b.dataset.pdf), { method: 'POST' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.error) throw new Error(j.error);
+        status('');
+        window.open(j.pdf, '_blank', 'noopener');
+        return load();
+      })
+      .catch(function (err) { status(err.message, true); b.disabled = false; });
+  });
+
+  load();
+  setInterval(load, 4000);
+})();
+</script>
+</body>
+</html>

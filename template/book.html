@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<!--
+  ====================================================================
+   DIGITAL BOOK MAKER TEMPLATE - a self-contained editorial longform
+   reading experience: an illustrated online book in one file.
+
+   HOW TO USE THIS FILE
+   1. EVERYTHING brand-specific lives in the THEME block below
+      (between THEME-START and THEME-END). Reskin there only.
+   2. The component CSS underneath is structural - leave it alone,
+      it references theme variables. Same skeleton, any brand.
+   3. The body is a skeleton showing every component once. Delete
+      what you don't use, duplicate chapter sections per chapter.
+   4. Placeholders look like {{THIS}}. Replace all of them.
+   5. Component catalog + when-to-use each: guide/components.md
+  ====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{BOOK_TITLE}} &middot; {{AUTHOR}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta property="og:title" content="{{BOOK_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:type" content="article">
+
+<!-- =================== THEME-START ===================
+     Reskin the whole book here. Three things to set:
+       (A) Google Fonts link  (B) :root variables  (C) font-family map
+     Pick a preset from guide/theming.md or derive from the brand.
+     Default below = "Warm Editorial".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- (A) FONTS - swap these two families per brand. Need: a DISPLAY serif/face + a BODY face + a MONO. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* (B) PALETTE - the only colors in the book. Change these, reskin everything. */
+  --paper:#FBFAF6;        /* page background        */
+  --paper-2:#F4F1E9;      /* alternating band bg     */
+  --panel:#FFFFFF;        /* card / figure surface   */
+  --ink:#1B1722;          /* primary text            */
+  --ink-soft:#56505E;     /* secondary text          */
+  --ink-faint:#938C9C;    /* captions / meta         */
+  --accent:#6D4AD6;       /* brand accent            */
+  --accent-deep:#4A2FA0;  /* darker accent (text/grad)*/
+  --accent-soft:rgba(109,74,214,0.08);  /* accent tint fill */
+  --accent-line:rgba(109,74,214,0.22);  /* accent hairline   */
+  --line:rgba(27,24,34,0.10);
+  --line-soft:rgba(27,24,34,0.06);
+  --green:#2f9e69;--amber:#c98a2b;--red:#c2554e;  /* status dots; usually keep */
+  --shadow:0 24px 60px -28px rgba(40,30,70,0.30);
+  --shadow-soft:0 10px 34px -18px rgba(40,30,70,0.22);
+  /* terminal/phone chrome (dark UI mockups) - theme if brand demands it */
+  --term-bg:#15131c;--term-line:#2a2636;--term-text:#cfc8e6;
+  /* (C) FONT MAP - point these at the families loaded above */
+  --font-display:'Fraunces',Georgia,serif;   /* h1 / chapter titles / pull quotes */
+  --font-body:'Newsreader',Georgia,serif;     /* prose */
+  --font-mono:'JetBrains Mono',ui-monospace,monospace; /* eyebrows / captions / labels */
+}
+/* =================== THEME-END =================== */
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.62;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent-soft)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 30px}
+.wrap-wide{max-width:1080px;margin:0 auto;padding:0 30px}
+.mono{font-family:var(--font-mono)}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-deep));z-index:400;transition:width .1s linear}
+.accessbar{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:11px 22px;background:rgba(251,250,246,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.accessbar .msg{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft)}
+.accessbar .msg b{color:var(--accent-deep);font-weight:500}
+.accessbar .dl{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(140deg,var(--accent),var(--accent-deep));padding:9px 16px;border-radius:8px;font-weight:500;transition:transform .15s}
+.accessbar .dl:hover{transform:translateY(-1px)}
+
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 120px;background:radial-gradient(ellipse 70% 45% at 50% 8%,var(--accent-soft),transparent 60%),var(--paper)}
+.cover .wrap{text-align:center}
+.cover-mark{display:inline-flex;align-items:center;gap:11px;margin-bottom:48px}
+.cover-mark .glyph{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,var(--accent),var(--accent-deep));display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:600;font-size:17px;box-shadow:0 8px 22px -8px var(--accent-line)}
+.cover-mark .who{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.cover .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.cover .days{font-family:var(--font-display);font-weight:500;font-style:italic;font-size:clamp(22px,3.4vw,30px);color:var(--ink-soft);letter-spacing:-.01em;margin-bottom:4px}
+.cover h1{font-family:var(--font-display);font-weight:600;font-size:clamp(46px,10.5vw,116px);line-height:.93;letter-spacing:-.025em}
+.cover h1 em{font-style:italic;font-weight:500;color:var(--accent-deep)}
+.cover .deck{margin:38px auto 0;max-width:560px;font-size:22px;line-height:1.5;color:var(--ink-soft);font-weight:300}
+.cover .deck em{font-style:italic;color:var(--ink)}
+.cover-rule{width:64px;height:2px;background:var(--accent);margin:46px auto 0;border-radius:2px}
+.scrollcue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);display:flex;flex-direction:column;align-items:center;gap:12px}
+.scrollcue .ln{width:1px;height:40px;background:linear-gradient(var(--accent-line),transparent);animation:cue 2.4s ease infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* BANDS - every section is a band; alternate --p2 for rhythm */
+.band{padding:90px 0}
+.band--p2{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+
+/* TOC */
+.toc-head{font-family:var(--font-mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:14px}
+.toc-title{font-family:var(--font-display);font-weight:500;font-size:clamp(30px,5vw,44px);text-align:center;letter-spacing:-.02em;margin-bottom:54px}
+.toc-list{list-style:none;border-top:1px solid var(--line)}
+.toc-row{display:flex;align-items:baseline;gap:20px;padding:18px 6px;border-bottom:1px solid var(--line);transition:padding-left .25s,background .25s}
+.toc-row:hover{padding-left:16px;background:var(--accent-soft)}
+.toc-row .n{font-family:var(--font-mono);font-size:13px;color:var(--accent);width:34px;flex-shrink:0}
+.toc-row .t{font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:-.01em;flex:1}
+.toc-row .d{font-size:15px;color:var(--ink-faint);font-style:italic;text-align:right;display:none}
+@media(min-width:720px){.toc-row .d{display:block;max-width:320px}}
+
+/* PROSE */
+.prose p{margin-bottom:26px}
+.prose p strong{font-weight:600;color:var(--ink)}
+.prose p em{font-style:italic}
+.lead-cap::first-letter{font-family:var(--font-display);font-weight:600;font-size:4.2em;line-height:.78;float:left;padding:8px 12px 0 0;color:var(--accent-deep)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+
+/* CHAPTER */
+.chap-open{text-align:center;margin-bottom:46px}
+.chap-num{font-family:var(--font-mono);font-size:13px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+.chap-num .bar{display:inline-block;width:30px;height:1px;background:var(--accent-line);vertical-align:middle;margin:0 12px}
+.chap-title{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,6.4vw,64px);line-height:1.02;letter-spacing:-.025em}
+.chap-title em{font-style:italic;font-weight:500;color:var(--accent-deep)}
+.chap-sub{margin-top:24px;font-size:21px;color:var(--ink-soft);font-style:italic;font-weight:300}
+.chap-illus{width:100%;border-radius:16px;box-shadow:var(--shadow);display:block;margin-bottom:54px}
+
+/* STAT BAND */
+.statband{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-soft)}
+@media(min-width:680px){.statband{grid-template-columns:repeat(4,1fr)}}
+.statcell{background:var(--panel);padding:32px 22px;text-align:center}
+.statcell .v{font-family:var(--font-display);font-weight:600;font-size:42px;letter-spacing:-.02em;color:var(--accent-deep);line-height:1}
+.statcell .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-top:12px}
+
+/* PULL QUOTE */
+.pull{font-family:var(--font-display);font-weight:500;font-size:clamp(26px,4vw,38px);line-height:1.22;letter-spacing:-.015em;text-align:center;margin:18px auto;max-width:760px}
+.pull .accent{color:var(--accent-deep);font-style:italic}
+
+/* FIGURE wrapper + caption */
+.figure{margin:8px 0 10px}
+.figcap{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;color:var(--ink-faint);margin-top:18px;text-align:center}
+.figcap b{color:var(--accent);font-weight:500}
+
+/* WITNESS - a recurring quoted voice (testimonial, narrator aside, "the model speaks") */
+.witness{border-left:2px solid var(--accent);padding:6px 0 6px 26px;margin:38px 0}
+.witness .wl{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.witness p{font-size:18.5px;line-height:1.6;color:var(--ink-soft);font-style:italic;margin:0}
+.witness p strong{font-style:normal;font-weight:600;color:var(--ink)}
+
+/* DEVICE - generic browser/app mockup shell (put any UI inside) */
+.device{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.device-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.device-bar .dot{width:11px;height:11px;border-radius:50%}
+.device-bar .dot.r{background:#e8736a}.device-bar .dot.y{background:#e7b94e}.device-bar .dot.g{background:#5fb878}
+.device-bar .url{margin-left:14px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint)}
+.device-bar .live{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:7px}
+.device-bar .live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,158,105,.18)}
+
+/* COMPARE - two-column before/after (the "meter" pattern is one use) */
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden}
+.compare .ch{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.compare .ch .cl{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.compare .row{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+@media(max-width:560px){.compare .row{grid-template-columns:1fr}}
+.compare .cell{background:var(--panel);padding:26px 24px}
+.compare .cell .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.compare .cell .big{font-family:var(--font-display);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.02em}
+.compare .cell .note{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-top:12px}
+.compare .cell.before .big{color:var(--red)}
+.compare .cell.after .big{color:var(--green)}
+
+/* SPEC - a parts list / itemized table */
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.spec .sh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.spec .sh .st{font-family:var(--font-display);font-weight:600;font-size:18px}
+.spec .sh .sc{font-family:var(--font-mono);font-size:12px;color:var(--accent-deep)}
+.srow{display:flex;align-items:baseline;gap:14px;padding:15px 22px;border-bottom:1px solid var(--line-soft)}
+.srow:last-child{border-bottom:none}
+.srow .pt{font-weight:600;font-size:14.5px;color:var(--ink);width:150px;flex-shrink:0}
+.srow .pd{font-size:14.5px;color:var(--ink-soft);flex:1}
+.srow .pp{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+@media(max-width:560px){.srow{flex-wrap:wrap}.srow .pt{width:auto}.srow .pp{margin-left:auto}}
+
+/* LADDER - tiered/staged rows, optionally one "here" highlight */
+.ladder{display:flex;flex-direction:column;gap:10px}
+.rung{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 20px;box-shadow:var(--shadow-soft)}
+.rung .tg{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(140deg,var(--accent),var(--accent-deep));border-radius:7px;padding:6px 11px;flex-shrink:0}
+.rung.dim .tg{background:var(--ink-faint)}
+.rung .rn{font-family:var(--font-display);font-weight:600;font-size:17px;flex:1}
+.rung .rn small{display:block;font-family:var(--font-body);font-weight:400;font-style:italic;font-size:14px;color:var(--ink-soft);margin-top:3px}
+.rung .rp{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);white-space:nowrap}
+.rung.here{border-color:var(--accent-line);background:linear-gradient(150deg,var(--panel),var(--accent-soft))}
+@media(max-width:560px){.rung .rp{display:none}}
+
+/* DIAGRAM - SVG flow (boxes + arrows). Use theme classes inside the svg. */
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 26px;box-shadow:var(--shadow-soft)}
+.diagram svg{width:100%;height:auto;display:block}
+.dg-node{fill:var(--paper)}.dg-stroke{stroke:var(--accent-line)}
+.dg-lbl{font-family:var(--font-body);font-size:12px;font-weight:600;fill:var(--ink)}
+.dg-sub{font-family:var(--font-mono);font-size:9px;fill:var(--ink-faint)}
+.dg-flow{stroke:var(--accent);stroke-width:2;fill:none}.dg-arw{fill:var(--accent)}
+
+/* TERMINAL - code/console mockup (uses dark chrome vars) */
+.terminal{background:var(--term-bg);border:1px solid var(--term-line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.terminal .tbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--term-line)}
+.terminal .tbar .dot{width:10px;height:10px;border-radius:50%}
+.terminal .tbar .lbl{margin-left:10px;font-family:var(--font-mono);font-size:11px;color:#6f6885}
+.terminal .tbar .off{margin-left:auto;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a83a0}
+.tbody{padding:20px 20px 24px;font-family:var(--font-mono);font-size:12.5px;line-height:1.85}
+.tbody .l{color:var(--term-text)}
+.tbody .g{color:#7fd6a3}.tbody .p{color:#b89bf0}.tbody .d{color:#6f6885}.tbody .a{color:#e7b94e}
+
+/* PHONE - chat / messaging mockup */
+.phone{max-width:330px;margin:0 auto;background:#111016;border-radius:34px;padding:12px;box-shadow:var(--shadow)}
+.ph-screen{background:var(--paper-2);border-radius:24px;overflow:hidden}
+.ph-head{background:var(--panel);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.ph-head .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(150deg,var(--accent),var(--accent-deep));display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-size:14px;font-weight:600}
+.ph-head .nm{font-weight:600;font-size:14px}
+.ph-head .st{font-family:var(--font-mono);font-size:9px;color:var(--green);margin-top:1px}
+.ph-body{padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:240px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.45}
+.bubble.me{align-self:flex-end;background:linear-gradient(150deg,var(--accent),var(--accent-deep));color:#fff;border-bottom-right-radius:5px}
+.bubble.bot{align-self:flex-start;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px}
+
+/* CTA */
+.cta{position:relative;text-align:center;background:linear-gradient(165deg,var(--panel),var(--accent-soft));border:1px solid var(--accent-line);border-radius:20px;padding:56px 36px;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:auto 0 -40% 0;height:320px;background:radial-gradient(ellipse 50% 60% at 50% 100%,var(--accent-line),transparent 60%)}
+.cta-inner{position:relative;z-index:2}
+.cta .ce{font-family:var(--font-mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.cta h2{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em;margin-bottom:14px}
+.cta p{font-size:17px;color:var(--ink-soft);font-weight:300;max-width:520px;margin:0 auto 28px}
+.btn-primary{display:inline-block;background:linear-gradient(140deg,var(--accent),var(--accent-deep));color:#fff;font-family:var(--font-body);font-weight:600;font-size:15px;padding:15px 32px;border-radius:11px;box-shadow:0 10px 26px -10px var(--accent-line);transition:transform .2s}
+.btn-primary:hover{transform:translateY(-1px)}
+.cta .sub{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin-top:18px}
+
+/* FOOTER */
+.foot{padding:70px 0 90px;text-align:center;border-top:1px solid var(--line);background:var(--paper-2)}
+.foot .sig{font-family:var(--font-display);font-style:italic;font-size:22px}
+.foot .by{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--ink-faint);margin-top:16px}
+.foot .by b{color:var(--accent);font-weight:500}
+.foot-links{font-size:11px;letter-spacing:.1em;color:var(--ink-faint);margin-top:18px}
+.foot-links a{color:var(--ink-faint);border-bottom:1px solid var(--accent-line);padding-bottom:1px}
+.foot-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+.mt-s{margin-top:30px}.mt-m{margin-top:48px}.mt-l{margin-top:70px}
+
+@media print{
+  @page{size:Letter;margin:0}
+  html,body{background:var(--paper)}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;box-shadow:none !important}
+  .progress,.scrollcue,.accessbar{display:none !important}
+  .chap-illus{border:1px solid var(--line) !important}
+  .cover{min-height:auto;padding:64px 0 70px}
+  .band{padding:46px 0;break-before:page}
+  .figure,.chap-illus,.device,.terminal,.phone,.compare,.spec,.ladder,.diagram,.statband,.pull,.witness,.cta,.chap-open{break-inside:avoid}
+  .chap-illus{max-height:72vh;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ACCESS BAR (optional sticky strip: download/CTA). Delete if not needed. -->
+<div class="accessbar">
+  <span class="msg">{{ACCESSBAR_MESSAGE}} <b>{{BRAND}}</b></span>
+  <a class="dl" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_SHORT}}</a>
+</div>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-mark"><span class="glyph">{{INITIAL}}</span><span class="who">{{AUTHOR}}</span></div>
+    <div class="kicker">{{KICKER}}</div>
+    <!-- optional overline above the title (delete .days line if not used) -->
+    <div class="days">{{TITLE_OVERLINE}}</div>
+    <h1>{{TITLE_LINE}} <em>{{TITLE_EMPHASIS}}</em></h1>
+    <p class="deck">{{DECK}} <em>{{DECK_EMPHASIS}}</em></p>
+    <div class="cover-rule"></div>
+  </div>
+  <div class="scrollcue"><span>begin</span><span class="ln"></span></div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<section class="band band--p2">
+  <div class="wrap">
+    <div class="toc-head">Contents</div>
+    <div class="toc-title">{{TOC_TITLE}}</div>
+    <ul class="toc-list">
+      <li class="toc-row"><span class="n mono">00</span><span class="t">{{CH00_TITLE}}</span><span class="d">{{CH00_TEASER}}</span></li>
+      <li class="toc-row"><span class="n mono">01</span><span class="t">{{CH01_TITLE}}</span><span class="d">{{CH01_TEASER}}</span></li>
+      <!-- ...one row per chapter... -->
+    </ul>
+  </div>
+</section>
+
+<!-- OPENING (direct address before the story; ends with a stat band) -->
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">{{OPENING_EYEBROW}}</p>
+    <div class="prose" style="font-size:21px">
+      <p class="lead-cap">{{OPENING_PARA_1}}</p>
+      <p>{{OPENING_PARA_2}}</p>
+    </div>
+    <div class="statband mt-l">
+      <div class="statcell"><div class="v">{{STAT_1_V}}</div><div class="k">{{STAT_1_K}}</div></div>
+      <div class="statcell"><div class="v">{{STAT_2_V}}</div><div class="k">{{STAT_2_K}}</div></div>
+      <div class="statcell"><div class="v">{{STAT_3_V}}</div><div class="k">{{STAT_3_K}}</div></div>
+      <div class="statcell"><div class="v">{{STAT_4_V}}</div><div class="k">{{STAT_4_K}}</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CHAPTER PATTERN ========
+     Repeat this <section> per chapter. Alternate band--p2 every other one.
+     Structure: open, then wide illustration, then prose, then ONE figure component, then close.
+     Pick the figure from the component catalog (guide/components.md):
+       device - compare - spec - ladder - diagram - terminal - phone - statband
+     Below: two example chapters showing different figure types. -->
+
+<!-- CHAPTER 00 - example using a COMPARE figure + a PULL quote -->
+<section class="band band--p2">
+  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH00_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH00_TITLE_A}} <em>{{CH00_TITLE_B}}</em></h1><p class="chap-sub">{{CH00_SUB}}</p></div></div>
+  <div class="wrap-wide"><img class="chap-illus" src="assets/ch00.webp" alt="{{CH00_ALT}}"></div>
+  <div class="wrap"><div class="prose">
+    <p class="lead-cap">{{CH00_P1}}</p>
+    <p>{{CH00_P2}}</p>
+    <p>{{CH00_P3}}</p>
+  </div></div>
+  <div class="wrap-wide mt-m"><div class="figure">
+    <div class="compare">
+      <div class="ch"><span class="cl mono">{{COMPARE_LEFT_LABEL}}</span><span class="cl mono" style="color:var(--accent-deep)">{{COMPARE_RIGHT_LABEL}}</span></div>
+      <div class="row">
+        <div class="cell before"><div class="lab mono">{{BEFORE_LAB}}</div><div class="big">{{BEFORE_BIG}}</div><div class="note mono">{{BEFORE_NOTE}}</div></div>
+        <div class="cell after"><div class="lab mono">{{AFTER_LAB}}</div><div class="big">{{AFTER_BIG}}</div><div class="note mono">{{AFTER_NOTE}}</div></div>
+      </div>
+    </div>
+    <div class="figcap mono">Figure 0.1 &middot; <b>{{FIG0_TITLE}}</b> {{FIG0_CAPTION}}</div>
+  </div></div>
+  <div class="wrap mt-l"><div class="prose"><p>{{CH00_CLOSE}}</p></div></div>
+</section>
+
+<!-- CHAPTER 01 - example using a TERMINAL figure + a WITNESS box -->
+<section class="band">
+  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH01_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH01_TITLE_A}} <em>{{CH01_TITLE_B}}</em></h1><p class="chap-sub">{{CH01_SUB}}</p></div></div>
+  <div class="wrap-wide"><img class="chap-illus" src="assets/ch01.webp" alt="{{CH01_ALT}}"></div>
+  <div class="wrap"><div class="prose">
+    <p class="lead-cap">{{CH01_P1}}</p>
+    <p>{{CH01_P2}}</p>
+  </div></div>
+  <div class="wrap-wide mt-m"><div class="figure">
+    <div class="terminal">
+      <div class="tbar"><span class="dot r" style="background:#e8736a"></span><span class="dot y" style="background:#e7b94e"></span><span class="dot g" style="background:#5fb878"></span><span class="lbl mono">{{TERM_LABEL}}</span><span class="off mono">{{TERM_STATUS}}</span></div>
+      <div class="tbody">
+        <div class="l"><span class="d">$</span> {{TERM_LINE_1}}</div>
+        <div class="l"><span class="p">{{TERM_TAG}}</span> {{TERM_LINE_2}} <span class="g">done</span></div>
+        <div class="l"><span class="d"># {{TERM_COMMENT}}</span></div>
+      </div>
+    </div>
+    <div class="figcap mono">Figure 1.1 &middot; <b>{{FIG1_TITLE}}</b> {{FIG1_CAPTION}}</div>
+  </div></div>
+  <div class="wrap mt-l">
+    <div class="pull">"{{PULL_QUOTE}} <span class="accent">{{PULL_EMPHASIS}}</span>"</div>
+    <div class="witness">
+      <div class="wl mono">{{WITNESS_LABEL}}</div>
+      <p>{{WITNESS_TEXT}} <strong>{{WITNESS_BOLD}}</strong> {{WITNESS_TAIL}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ...more chapters... -->
+
+<!-- CTA -->
+<section class="band">
+  <div class="wrap">
+    <div class="cta"><div class="cta-inner">
+      <div class="ce mono">{{CTA_EYEBROW}}</div>
+      <h2>{{CTA_HEADLINE}}</h2>
+      <p>{{CTA_BODY}}</p>
+      <a class="btn-primary" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_BUTTON}}</a>
+      <div class="sub mono">{{CTA_SUBLINE}}</div>
+    </div></div>
+    <div class="prose mt-m" style="text-align:center">
+      <p style="color:var(--ink);font-style:italic;font-size:22px;font-family:var(--font-display)">{{SIGNOFF}}</p>
+      <p class="mono" style="font-size:13px;color:var(--accent-deep);margin-bottom:0">{{AUTHOR_FIRST}}</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><div class="sig">{{FOOTER_SIG}}</div><div class="by mono">{{FOOTER_BYLINE}}</div><div class="foot-links mono">&copy; {{YEAR}} {{AUTHOR}} &nbsp;&middot;&nbsp; <a href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_SHORT}}</a></div></div>
+</footer>
+
+<script>
+(function(){var bar=document.getElementById('progress');function upd(){var h=document.documentElement;var sc=h.scrollTop||document.body.scrollTop;var mx=h.scrollHeight-h.clientHeight;bar.style.width=(mx>0?(sc/mx*100):0)+'%';}window.addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "digital-book-maker",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Turns notes, a transcript or an idea into an illustrated online book with chapters, a shareable link and a PDF.",
+  "type": "module",
+  "bin": { "book": "bin/book.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/book.mjs serve --open",
+    "test": "node --test"
+  }
+}
