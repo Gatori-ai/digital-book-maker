@@ -11,8 +11,11 @@
       it references theme variables. Same skeleton, any brand.
    3. The body is a skeleton showing every component once. Delete
       what you don't use, duplicate chapter sections per chapter.
-   4. Placeholders look like {{THIS}}. Replace all of them.
-   5. Component catalog + when-to-use each: guide/components.md
+   4. Placeholders are a NAME in double curly braces. Replace all
+      of them, or delete the element that holds one.
+   5. Chapters count from 1. Chapter 1's picture is assets/ch01.webp,
+      chapter 2's is ch02.webp, and so on.
+   6. Component catalog + when-to-use each: guide/components.md
   ====================================================================
 -->
 <html lang="en">
@@ -287,8 +290,8 @@ img{display:block;max-width:100%}
     <div class="toc-head">Contents</div>
     <div class="toc-title">{{TOC_TITLE}}</div>
     <ul class="toc-list">
-      <li class="toc-row"><span class="n mono">00</span><span class="t">{{CH00_TITLE}}</span><span class="d">{{CH00_TEASER}}</span></li>
       <li class="toc-row"><span class="n mono">01</span><span class="t">{{CH01_TITLE}}</span><span class="d">{{CH01_TEASER}}</span></li>
+      <li class="toc-row"><span class="n mono">02</span><span class="t">{{CH02_TITLE}}</span><span class="d">{{CH02_TEASER}}</span></li>
       <!-- ...one row per chapter... -->
     </ul>
   </div>
@@ -318,14 +321,14 @@ img{display:block;max-width:100%}
        device - compare - spec - ladder - diagram - terminal - phone - statband
      Below: two example chapters showing different figure types. -->
 
-<!-- CHAPTER 00 - example using a COMPARE figure + a PULL quote -->
+<!-- CHAPTER 1 - example using a COMPARE figure + a PULL quote -->
 <section class="band band--p2">
-  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH00_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH00_TITLE_A}} <em>{{CH00_TITLE_B}}</em></h1><p class="chap-sub">{{CH00_SUB}}</p></div></div>
-  <div class="wrap-wide"><img class="chap-illus" src="assets/ch00.webp" alt="{{CH00_ALT}}"></div>
+  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH01_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH01_TITLE_A}} <em>{{CH01_TITLE_B}}</em></h1><p class="chap-sub">{{CH01_SUB}}</p></div></div>
+  <div class="wrap-wide"><img class="chap-illus" src="assets/ch01.webp" alt="{{CH01_ALT}}"></div>
   <div class="wrap"><div class="prose">
-    <p class="lead-cap">{{CH00_P1}}</p>
-    <p>{{CH00_P2}}</p>
-    <p>{{CH00_P3}}</p>
+    <p class="lead-cap">{{CH01_P1}}</p>
+    <p>{{CH01_P2}}</p>
+    <p>{{CH01_P3}}</p>
   </div></div>
   <div class="wrap-wide mt-m"><div class="figure">
     <div class="compare">
@@ -335,18 +338,18 @@ img{display:block;max-width:100%}
         <div class="cell after"><div class="lab mono">{{AFTER_LAB}}</div><div class="big">{{AFTER_BIG}}</div><div class="note mono">{{AFTER_NOTE}}</div></div>
       </div>
     </div>
-    <div class="figcap mono">Figure 0.1 &middot; <b>{{FIG0_TITLE}}</b> {{FIG0_CAPTION}}</div>
+    <div class="figcap mono">Figure 1.1 &middot; <b>{{FIG0_TITLE}}</b> {{FIG0_CAPTION}}</div>
   </div></div>
-  <div class="wrap mt-l"><div class="prose"><p>{{CH00_CLOSE}}</p></div></div>
+  <div class="wrap mt-l"><div class="prose"><p>{{CH01_CLOSE}}</p></div></div>
 </section>
 
-<!-- CHAPTER 01 - example using a TERMINAL figure + a WITNESS box -->
+<!-- CHAPTER 2 - example using a TERMINAL figure + a WITNESS box -->
 <section class="band">
-  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH01_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH01_TITLE_A}} <em>{{CH01_TITLE_B}}</em></h1><p class="chap-sub">{{CH01_SUB}}</p></div></div>
-  <div class="wrap-wide"><img class="chap-illus" src="assets/ch01.webp" alt="{{CH01_ALT}}"></div>
+  <div class="wrap"><div class="chap-open"><div class="chap-num"><span class="bar"></span>{{CH02_LABEL}}<span class="bar"></span></div><h1 class="chap-title">{{CH02_TITLE_A}} <em>{{CH02_TITLE_B}}</em></h1><p class="chap-sub">{{CH02_SUB}}</p></div></div>
+  <div class="wrap-wide"><img class="chap-illus" src="assets/ch02.webp" alt="{{CH02_ALT}}"></div>
   <div class="wrap"><div class="prose">
-    <p class="lead-cap">{{CH01_P1}}</p>
-    <p>{{CH01_P2}}</p>
+    <p class="lead-cap">{{CH02_P1}}</p>
+    <p>{{CH02_P2}}</p>
   </div></div>
   <div class="wrap-wide mt-m"><div class="figure">
     <div class="terminal">
@@ -357,7 +360,7 @@ img{display:block;max-width:100%}
         <div class="l"><span class="d"># {{TERM_COMMENT}}</span></div>
       </div>
     </div>
-    <div class="figcap mono">Figure 1.1 &middot; <b>{{FIG1_TITLE}}</b> {{FIG1_CAPTION}}</div>
+    <div class="figcap mono">Figure 2.1 &middot; <b>{{FIG1_TITLE}}</b> {{FIG1_CAPTION}}</div>
   </div></div>
   <div class="wrap mt-l">
     <div class="pull">"{{PULL_QUOTE}} <span class="accent">{{PULL_EMPHASIS}}</span>"</div>

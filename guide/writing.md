@@ -19,10 +19,10 @@ With nothing to go on, write like this:
 
 `node bin/book.mjs check <book>` finds these mechanically:
 
-- **ASCII and HTML entities only.** No raw special characters anywhere in the HTML: write `&rsquo;`, `&middot;`, `&rarr;`, `&amp;`, `&copy;`. A raw curly quote or symbol turns into broken characters when the file moves between computers, editors and hosts. This covers prose, alt text, captions and titles.
-- **No em dashes in the prose.** Use a period, a comma, a colon or parentheses. `&mdash;` stays only where the template already uses it: the title separator and the sign-off.
+- **ASCII and HTML entities only.** No raw special characters anywhere in the HTML. A plain straight apostrophe or quote is fine; a curly one, a dot or an arrow becomes an entity: `&rsquo;`, `&middot;`, `&rarr;`, `&amp;`, `&copy;`. A raw curly quote or symbol turns into broken characters when the file moves between computers, editors and hosts. This covers prose, alt text, captions and titles.
+- **No em dashes in the prose.** Use a period, a comma, a colon or parentheses. That covers `&mdash;` written as an entity too.
 - **No placeholder left behind.** Every `{{LIKE_THIS}}` gets replaced or its element deleted.
-- **Every image exists and has alt text.**
+- **Every image exists and has alt text.** Chapters count from 1, and chapter 1's picture is `assets/ch01.webp`.
 - **Every chapter has a figure.** Prose with no figure, or a figure with no prose around it, is unfinished.
 - **No two chapters in a row use the same figure.**
 - **The words in `rules/anti-ai-writing.json`** stay out of the reader's text.

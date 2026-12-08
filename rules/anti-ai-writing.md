@@ -2,11 +2,11 @@
 
 <!-- anti-ai-lint: off. This file quotes the banned words and patterns as its subject. -->
 
-Readers recognize machine writing by a small set of habits. These rules remove them. They apply to every slide and every caption. Load them together with the person's voice rules in `studio/VOICE.md`, when that file exists.
+Readers recognize machine writing by a small set of habits. These rules remove them. They apply to every word a reader sees. Load them together with the person's own voice file (a `VOICE.md`, a voice guide), when they have one.
 
-The voice rules win any conflict. A habit listed under "Allowed exceptions" in `VOICE.md` is allowed for that person, because they use it in their own writing.
+The voice rules win any conflict. A habit listed under "Allowed exceptions" in their voice file is allowed for that person, because they use it in their own writing.
 
-The punctuation, words and phrases below also live in `anti-ai-writing.json` for the mechanical check (`node bin/carousel.mjs check <id>`). The sentence shapes take a reader.
+The punctuation, words and phrases below also live in `anti-ai-writing.json` for the mechanical check (`node bin/book.mjs check <book>`). The sentence shapes take a reader.
 
 ## Punctuation
 
@@ -65,7 +65,7 @@ When the reader does not know the writer yet (a cold email, an ad, a landing pag
 
 ## The check, every draft
 
-1. Mechanical pass: the punctuation, words and phrases above, plus "Words I never use" in `VOICE.md`. Run `node bin/carousel.mjs check <id>`, or search by hand.
+1. Mechanical pass: the punctuation, words and phrases above, plus any words their voice file bans. Run `node bin/book.mjs check <book>`, or search by hand.
 2. Reading pass: every sentence against the sentence shapes. A clean mechanical pass says nothing about this one.
 3. Before you hand it over:
    - [ ] no em dashes, no exclamation marks, no dramatic ellipses

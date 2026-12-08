@@ -76,7 +76,7 @@ export function describe(dir, kind = 'book') {
   const html = fs.readFileSync(file, 'utf8');
   const h1 = html.match(/<header class="cover"[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/);
   const title = h1 ? decode(h1[1]) : decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
-  const cover = ['cover.webp', 'cover.jpg', 'cover.png', 'ch00.webp', 'ch00.jpg', 'ch00.png'].find((f) =>
+  const cover = ['cover.webp', 'cover.jpg', 'cover.png', 'ch01.webp', 'ch01.jpg', 'ch01.png', 'ch00.webp', 'ch00.jpg', 'ch00.png'].find((f) =>
     fs.existsSync(path.join(dir, 'assets', f)),
   );
   return {

@@ -65,6 +65,6 @@ Punchy, confident, startup. Strong accent on clean white.
 ## Reskin checklist
 - Replace the Google Fonts `<link>` to load the chosen families (display + body + mono, with the weights used).
 - Replace the `:root` variables.
-- On DARK themes only: update the `.accessbar` `background:rgba(...)` (line in the structural CSS) to your `--paper` at ~0.9 alpha, or it will glow white. Everything else themes automatically.
+- Whenever `--paper` differs from the default cream `#FBFAF6`: update the `.accessbar` `background:rgba(...)` (line in the structural CSS) to your `--paper` at ~0.9 alpha. On a dark theme it glows white otherwise. Everything else themes automatically.
 - Re-run the illustration art-direction with the new accent + mood so the images match.
 - Always sanity-read a pasted preset and confirm every hex is valid before shipping.

@@ -21,7 +21,7 @@ The person sees their book at http://localhost:4754 while you work. Every time y
 |---|---|
 | `template/book.html` | The design and every component. Copy it; never rebuild the layout from scratch |
 | `books/<name>/index.html` | One book. `books/` is the person's and git ignores it |
-| `books/<name>/assets/` | The book's pictures: `ch00.webp`, `ch01.webp` and on |
+| `books/<name>/assets/` | The book's pictures: `ch01.webp` for chapter 1, `ch02.webp` for chapter 2, and on |
 | `guide/theming.md` | How to reskin the book for any brand, with four ready themes |
 | `guide/components.md` | The figures (comparison, list, ladder, diagram, chat, browser, console, numbers, quotes) with their HTML |
 | `guide/writing.md` | Voice, chapter shape, the through-line and the rules the check enforces |
@@ -44,7 +44,7 @@ Start the local page for them if it is not running: `node bin/book.mjs serve --o
 
 Work the steps in order. Show your work in the book, and keep your messages short.
 
-**1. Gather.** Ask only for what is missing, one or two questions at a time:
+**1. Gather.** Ask only for what is missing, one or two questions at a time. When they have already given you all of it, skip to step 2:
 
 - What the book is about, and the material: a folder of notes, a transcript, a document, links, or a conversation with you now. If the material is thin, interview them until it is enough for the chapters.
 - Who reads it, and what that reader wants or struggles with.
@@ -55,7 +55,7 @@ Work the steps in order. Show your work in the book, and keep your messages shor
 
 **2. Choose the look.** Read `guide/theming.md`. If they have a brand, take its colors and type from their site. If not, offer two or three of the ready themes in one line each and let them pick. Write the choice down; the pictures will match it.
 
-**3. Plan, then wait.** Read `guide/writing.md`. Write the contents list: six to twelve chapters, each with a short title (one word to set in italics), a one-line teaser and the figure it will use from `guide/components.md`. Name the through-line: the one image or phrase that runs from the cover to the call to action. Show them the plan and wait for their yes. A changed plan costs a minute now and an hour later.
+**3. Plan, then wait.** Read `guide/writing.md`. Write the contents list: six to twelve chapters (six to eight when the book will have no pictures), each with a short title (one word to set in italics), a one-line teaser and the figure it will use from `guide/components.md`. Name the through-line: the one image or phrase that runs from the cover to the call to action. Show them the plan and wait for their yes. A changed plan costs a minute now and an hour later. If they already approved whatever plan you propose, show it and go straight on.
 
 **4. Start the book.** `node bin/book.mjs new <name> --title "..." --author "..."` copies the template into `books/<name>/`. Put the theme into the THEME block at the top, and nothing else in the styles changes.
 
@@ -63,9 +63,9 @@ Work the steps in order. Show your work in the book, and keep your messages shor
 
 Save after each chapter or two, so the person can watch the book grow on the local page.
 
-**6. Pictures.** Read `guide/illustration.md`. If you can make images (an image tool, an image API or the person's own app), make one wide picture per chapter in one style that matches the theme, starting with `ch00`, and save them as `.webp` in `books/<name>/assets/`. Name each file `chNN.webp` to match the chapter, and write alt text that describes it. If no image tool is available, say so once and follow "No pictures" in `guide/illustration.md`: delete each chapter's `<img>` and let the figures carry the book.
+**6. Pictures.** Read `guide/illustration.md`. If you can make images (an image tool, an image API or the person's own app), make one wide picture per chapter in one style that matches the theme, starting with chapter 1, and save them as `.webp` in `books/<name>/assets/`. Chapters count from 1, so chapter 1's picture is `ch01.webp`. Write alt text that describes each one. If no image tool is available, say so once and follow "No pictures" in `guide/illustration.md`: delete each chapter's `<img>` and let the figures carry the book.
 
-**7. Check.** `node bin/book.mjs check <name>`. Fix every line marked `fix`. Read every line marked `read` and fix the ones that are right; a warning is advice. Then read the book once from the top as its reader would, against the sentence shapes in `rules/anti-ai-writing.md`, which no string match can find. `node bin/book.mjs shot <name>` saves a picture of the first screen if you want to see the cover.
+**7. Check.** `node bin/book.mjs check <name>`. Fix every line marked `fix`. Read every line marked `read` and fix the ones that are right; a warning is advice. Then read the book once from the top as its reader would, against the sentence shapes in `rules/anti-ai-writing.md`, which no string match can find. `node bin/book.mjs shot <name>` saves a picture of the first screen in the system's temporary folder and prints its path, so you can look at the cover.
 
 **8. Hand it over.** Tell them it is on the local page, list any `[FILL IN]` lines with what each needs, and offer the next step:
 

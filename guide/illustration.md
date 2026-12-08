@@ -7,13 +7,13 @@ Each chapter gets one wide (16:9) illustration. The whole set must look like one
    > "Editorial painterly book illustration, warm and cinematic, soft volumetric glow, muted [brand background] tones with a single [brand accent] accent light, gentle film-grain, quiet and a little dreamlike, premium magazine storytelling aesthetic. Figures shown from behind or in soft silhouette, NO visible face. 16:9. NEVER include any text, numbers, letters, or watermarks."
    Swap the bracketed parts to the brand. Dark-tech book -> "cool slate tones with a single cyan accent, crisp rim light"; luxury book -> "soft ivory tones with a single gold accent, gallery lighting".
 
-2. **Generate ch00 first** to establish the look. Save it into the project `assets/` at 16:9. If your tool supports a session or conversation ID, fix one (e.g. the book slug) so later images can reference it.
+2. **Generate ch01 first** to establish the look. Save it into the project `assets/` at 16:9. If your tool supports a session or conversation ID, fix one (e.g. the book slug) so later images can reference it.
 
 3. **Chain the rest** using your tool's image-history or reference-image feature. This carries the style AND lets recurring objects/motifs persist across frames (recurring objects planted early and resolved late are what make the set feel authored). Reference earlier objects in later prompts ("the same small computer from before").
 
 4. **Faces:** keep human figures from behind or in soft silhouette. It keeps the protagonist universal and dodges face-consistency drift across generations.
 
-5. **Motif payoff:** if the book has a through-line, encode it visually. Plant it in ch00, resolve it in the final chapter (e.g. a meter present in the opening image, gone in the closing image). This is what makes the set feel authored.
+5. **Motif payoff:** if the book has a through-line, encode it visually. Plant it in ch01, resolve it in the final chapter (e.g. a meter present in the opening image, gone in the closing image). This is what makes the set feel authored.
 
 ## Prompt construction (per chapter)
 `[shared style block] + [scene: subject, action, setting, the one focal element] + [mood word]`. Keep scenes simple and legible at banner size. One clear focal idea per image. Put hard constraints (NO text, 16:9, from behind) in the first third of the prompt.
@@ -32,7 +32,7 @@ done
 Target ~1376x768 (16:9). A full 11-image set should land well under 1 MB total in webp. Archive the PNG originals in `_originals/` (do not deploy that folder, or just leave it; it is small).
 
 ## Pacing
-Generate in order when each picture builds on the one before it. When your tool takes a reference image, `ch00` can be the reference for every other chapter, and those can be made at once. The sample book was made that way. If a generation drifts off-style, regenerate that one with an explicit callback to ch00's look before continuing.
+Generate in order when each picture builds on the one before it. When your tool takes a reference image, `ch01` can be the reference for every other chapter, and those can be made at once. The sample book was made that way. If a generation drifts off-style, regenerate that one with an explicit callback to ch01's look before continuing.
 
 ## No cwebp?
 

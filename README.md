@@ -40,7 +40,7 @@ Each book is one folder in `books/`:
 ```
 books/the-first-twenty-bowls/
   index.html                    the whole book, one file
-  assets/ch00.webp ... ch06.webp  one picture per chapter
+  assets/ch01.webp ... ch07.webp  one picture per chapter
   the-first-twenty-bowls.pdf    after "Make PDF"
 ```
 

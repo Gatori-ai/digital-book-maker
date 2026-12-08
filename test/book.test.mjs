@@ -37,7 +37,7 @@ test('a fresh template is not finished: placeholders and missing pictures', () =
   const r = checkBook(dir);
   assert.equal(r.ok, false);
   assert.ok(r.errors.some((e) => e.rule === 'placeholder'));
-  assert.ok(r.errors.some((e) => e.rule === 'missing' && /ch00\.webp/.test(e.message)));
+  assert.ok(r.errors.some((e) => e.rule === 'missing' && /ch01\.webp/.test(e.message)));
 });
 
 test('the sample book passes the check with nothing to fix', () => {
@@ -87,7 +87,7 @@ test('wording from rules/anti-ai-writing.json is flagged, markup is ignored', ()
 
 test('books and the sample are listed and found by name', () => {
   assert.ok(listBooks().some((b) => b.slug === 'a-book-about-kilns'));
-  assert.ok(listDemos().some((b) => b.slug === 'the-first-twenty-bowls' && b.cover === 'assets/ch00.webp'));
+  assert.ok(listDemos().some((b) => b.slug === 'the-first-twenty-bowls' && b.cover === 'assets/ch01.webp'));
   assert.equal(resolveBook('the-first-twenty-bowls'), path.join(DEMO, 'the-first-twenty-bowls'));
   assert.throws(() => resolveBook('nope-not-here'), /No book called/);
 });
@@ -102,7 +102,7 @@ test('the server lists books, serves them with reload, and stays inside its fold
     const book = await fetch(`${base}/demo/the-first-twenty-bowls/`);
     assert.equal(book.status, 200);
     assert.match(await book.text(), /api\/stamp\?kind=demo&book=the-first-twenty-bowls/);
-    const img = await fetch(`${base}/demo/the-first-twenty-bowls/assets/ch00.webp`);
+    const img = await fetch(`${base}/demo/the-first-twenty-bowls/assets/ch01.webp`);
     assert.equal(img.headers.get('content-type'), 'image/webp');
     const stamp = await (await fetch(`${base}/api/stamp?kind=book&book=fresh`)).json();
     assert.ok(stamp.stamp > 0);
