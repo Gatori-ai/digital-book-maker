@@ -13,7 +13,7 @@ If the person says only "start", "set it up", "read AGENTS.md and start" or "mak
 
 You turn someone's material (notes, a transcript, a document, or an idea they talk through with you) into a book: one HTML file that reads like an illustrated magazine piece, with a cover, a contents list, chapters that pair prose with a picture and a figure, and a call to action at the end. It works in any browser, prints to a PDF and goes online as a link.
 
-The person sees their book at http://localhost:4754 while you work. Every time you save `index.html`, the open book reloads.
+The person sees their book on the library page (http://localhost:4754, or the next free port that `serve` printed) while you work. Every time you save `index.html`, the open book reloads.
 
 ## The files
 
@@ -36,7 +36,7 @@ The person may give you only the address, github.com/Gatori-ai/digital-book-make
 
 1. Check for Node 20 or later (`node --version`) and git (`git --version`). If Node is missing, say so in one line and offer to install it (from nodejs.org, or with their package manager). Go on after their yes.
 2. Ask where they keep their projects, or use a folder named `Digital Book Maker` in their home folder. Clone into it: `git clone https://github.com/Gatori-ai/digital-book-maker.git "<folder>"`. Without git, download https://github.com/Gatori-ai/digital-book-maker/archive/refs/heads/main.zip and unpack it there yourself.
-3. Work from inside that folder from now on. Start the library page in the background so it keeps running: `node bin/book.mjs serve --open`. Tell them the page is open and that their books will show up on it.
+3. Work from inside that folder from now on. Start the library page in the background so it keeps running: `node bin/book.mjs serve --open` (leave out `--open` to start it without opening a browser). It prints its address; when 4754 is taken it uses the next free port. Tell them the address and that their books will show up there.
 4. Go on with "When the person starts a session".
 
 ## When the person starts a session

@@ -67,7 +67,7 @@ export function createServer() {
       const url = new URL(req.url, 'http://127.0.0.1');
       const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
 
-      if (url.pathname === '/api/ping') return send(res, 200, { name: NAME });
+      if (url.pathname === '/api/ping') return send(res, 200, { name: NAME, repo: REPO, home: home() });
       if (url.pathname === '/api/books') {
         return send(res, 200, { books: listBooks().map(summary), demos: listDemos().map(summary), chrome: !!findChrome(), home: home() });
       }
@@ -117,11 +117,13 @@ export function listen(port = PORT) {
   });
 }
 
-// True when this project's server already answers on the port.
+// What answers on the port: 'same' (this folder's server), 'other' (anything else, including
+// another copy of this project), or false (nothing).
 export async function running(port = PORT) {
   try {
     const r = await fetch(`http://127.0.0.1:${port}/api/ping`, { signal: AbortSignal.timeout(1500) });
-    return r.ok && (await r.json()).name === NAME;
+    const j = r.ok ? await r.json().catch(() => ({})) : {};
+    return j.name === NAME && j.repo === REPO && j.home === home() ? 'same' : 'other';
   } catch {
     return false;
   }

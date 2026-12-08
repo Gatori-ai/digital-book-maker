@@ -61,15 +61,18 @@ const f = flags(rest);
 try {
   switch (cmd) {
     case 'serve': {
-      const port = Number(f.port) || PORT;
+      // Another program, or another copy of this folder, may hold the port: take the next free one.
+      let port = Number(f.port) || PORT;
+      let state = await running(port);
+      for (let i = 0; state === 'other' && i < 20; i++) state = await running(++port);
       const url = `http://localhost:${port}/`;
-      if (await running(port)) {
+      if (state === 'same') {
         console.log(`Digital Book Maker is already running at ${url}`);
         if (f.open) openUrl(url);
         break;
       }
       await listen(port);
-      console.log(`Digital Book Maker is running at ${url}\nYour books: ${home()}\nKeep this window open while you use the page. Press Ctrl+C to stop.`);
+      console.log(`Digital Book Maker is running at ${url}\nYour books: ${home()}\nThe page works while this process runs. Press Ctrl+C to stop it.`);
       if (f.open) openUrl(url);
       break;
     }
